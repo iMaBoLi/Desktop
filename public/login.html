@@ -1,0 +1,8 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Login</title>
+<style>body{margin:0;height:100vh;display:grid;place-items:center;background:#0f1419;font:15px system-ui;color:#e6e6e6}
+form{background:#1a2029;padding:28px;border-radius:12px;width:280px;display:grid;gap:12px}
+input,button{padding:10px;border-radius:8px;border:1px solid #2d3745;background:#0f1419;color:inherit;font:inherit}
+button{background:#2f81f7;border:0;cursor:pointer}.e{color:#ff7b72;display:none}</style>
+<form method=post action=/login><b>Desktop</b><input type=password name=password placeholder=Password autofocus>
+<div class=e id=e>Wrong password</div><button>Sign in</button></form>
+<script>if(location.search.includes('e=1'))e.style.display='block'</script>
