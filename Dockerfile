@@ -12,15 +12,17 @@ RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates
  && wget -q -O /tmp/chrome.deb https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb \
  && apt-get install -y --no-install-recommends /tmp/chrome.deb \
  && rm -rf /tmp/chrome.deb /var/lib/apt/lists/*
-RUN apt-get install -y \
-    git \
-    curl \
-    openssl \
-    wget \
-    python3 \
-    python3-dev \
-    python3-pip \
-    ffmpeg
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        git \
+        curl \
+        openssl \
+        wget \
+        python3 \
+        python3-dev \
+        python3-pip \
+        ffmpeg \
+    && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY --from=build /app/node_modules ./node_modules
 COPY package.json server.js ./
