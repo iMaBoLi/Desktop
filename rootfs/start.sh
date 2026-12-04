@@ -3,8 +3,8 @@ set -e
 PORT="${PORT:-8080}"
 W="${RESOLUTION_W:-1280}"; H="${RESOLUTION_H:-720}"
 if [ -z "$VNC_PASSWORD" ]; then
-  VNC_PASSWORD=$(head -c 12 /dev/urandom | base64 | tr -dc 'A-Za-z0-9' | head -c 12)
-  echo "VNC_PASSWORD not set. Generated password: $VNC_PASSWORD"
+  VNC_PASSWORD="1234"
+  echo "VNC_PASSWORD not set. Password: $VNC_PASSWORD"
 fi
 mkdir -p /home/user/.config/openbox /home/user/.config/tint2 /tmp/.X11-unix
 chmod 1777 /tmp/.X11-unix
