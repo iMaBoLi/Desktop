@@ -1,3 +1,0 @@
-#!/bin/bash
-exec /usr/bin/google-chrome-stable --no-sandbox --disable-dev-shm-usage --disable-gpu \
-  --no-first-run --no-default-browser-check --password-store=basic --start-maximized "$@"
